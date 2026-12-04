@@ -1,0 +1,37 @@
+KRYPTOS HR LETTERS, BONAFIDE CERTIFICATES & DOCUMENTATION POLICY
+
+Document ID: KRYPTOS-POL-LET-2026
+Version: 1.1
+Category: Employee Self-Service & Official Documentation
+Status: Official Active Policy
+Organization: Kryptos Technologies
+
+1. PURPOSE & OVERVIEW
+This policy outlines the procedure for employees to request official company letters, verification credentials, and certificates for statutory, personal, financial, and immigration purposes through the Kryptos HRMS Portal.
+
+2. AVAILABLE LETTER TYPES & SPECIFICATIONS
+
+A. Bonafide Certificate:
+- Purpose: Passport application / renewal, driver license verification, child school admission, or governmental proof of employment.
+- Details Stated: Employee Name, Employee Code, Designation, Date of Joining, Office Location, and active full-time status.
+- Turnaround Time: Instant digital download on portal or 24 hours for wet-signed / stamped physical copy.
+
+B. Employment Verification Letter:
+- Purpose: Bank loans (Home Loan, Personal Loan), credit card applications, apartment rental agreements.
+- Details Stated: Full Legal Name, Designation, Date of Joining, Current Office Address, and Employment Confirmation status.
+
+C. Visa / Embassy Invitation Letter:
+- Purpose: Official business travel or personal international tourist visas (Schengen, US B1/B2, UK, etc.).
+- Details Stated: Passport Number, Designation, Purpose of Travel, Tentative Travel Dates, and No Objection Certificate (NOC) statement.
+- Requirement: Must be accompanied by approved leave or approved travel itinerary.
+
+D. Address Proof Letter:
+- Purpose: Opening salary bank accounts, LPG connections, or local government utility registrations.
+- Details Stated: Present residential address as verified in Kryptos HRMS records, along with official company letterhead.
+
+3. HOW TO REQUEST VIA HRMS PORTAL
+- Login to Kryptos HRMS Portal -> Letters -> Request Letter.
+- Choose Letter Type from dropdown.
+- Enter Specific Remarks / Addressee (e.g., "The Visa Officer, Consulate General of Germany" or "HDFC Bank").
+- Submit request: Automated digitally signed PDF is generated and emailed to your official Kryptos inbox within 4 business hours.
+

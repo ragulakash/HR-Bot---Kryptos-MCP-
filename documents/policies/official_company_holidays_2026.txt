@@ -1,0 +1,70 @@
+KRYPTOS - OFFICIAL COMPANY HOLIDAY CALENDAR 2026
+
+Document ID: HR-POL-014
+Version: 1.0
+Category: Attendance, Benefits & Holiday Calendar
+Applicability: Kryptos Info Sys (All Branches & Shifts)
+Effective Year: 2026
+Status: Active Official Policy
+
+1. PURPOSE & OVERVIEW
+This official document details the declared public, regional, and optional holidays for Kryptos employees for the calendar year 2026, as configured in the central HRMS portal.
+
+2. OFFICIAL 2026 HOLIDAY SCHEDULE (DECLARED HOLIDAYS)
+
+| Date | Day | Holiday Name | Holiday Type | Shift Applicability |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-01-01 | Thursday | New Year's Day | Regional Holiday | Day Shift |
+| 2026-01-15 | Thursday | Pongal | Regional Holiday | Day Shift |
+| 2026-01-16 | Friday | Thiruvalluvar Day | Regional Holiday | Day Shift |
+| 2026-01-26 | Monday | Republic Day | Regional Holiday (National) | Day Shift |
+| 2026-03-19 | Thursday | Telugu New Year's Day | Optional Holiday (Restricted) | Day Shift |
+| 2026-04-03 | Friday | Good Friday | Regional Holiday | Day Shift |
+| 2026-04-14 | Tuesday | Tamil New Year's Day | Regional Holiday | Day Shift |
+| 2026-05-01 | Friday | May Day | Regional Holiday | Day Shift |
+| 2026-05-28 | Thursday | Bakrid | Optional Holiday (Restricted) | Day Shift |
+| 2026-08-15 | Saturday | Independence Day | Regional Holiday (National) | Day Shift |
+| 2026-08-26 | Wednesday | Onam | Optional Holiday (Restricted) | Day Shift |
+| 2026-09-04 | Friday | Krishna Jayanthi | Regional Holiday | Day Shift |
+| 2026-09-10 | Thursday | Night Shift Special Holiday | Regional Holiday | Night Shift Only |
+| 2026-09-14 | Monday | Ganesh Chaturthi | Regional Holiday | Day Shift |
+| 2026-10-02 | Friday | Mahatma Gandhi's Birthday | Regional Holiday (National) | Day & Night Shifts |
+| 2026-10-19 | Monday | Ayudha Pooja | Regional Holiday | Day Shift |
+| 2026-11-09 | Monday | Deepavali | Regional Holiday | Day Shift |
+| 2026-12-25 | Friday | Christmas | Regional Holiday | Day Shift |
+
+3. CLASSIFICATION & RULES
+
+3.1 MANDATORY NATIONAL HOLIDAYS
+- Republic Day (Jan 26, 2026)
+- Independence Day (Aug 15, 2026)
+- Mahatma Gandhi Jayanti (Oct 02, 2026)
+These are mandatory paid non-working days for all company offices.
+
+3.2 REGIONAL & FESTIVAL HOLIDAYS
+- Includes major regional festivals: Pongal, Thiruvalluvar Day, Good Friday, Tamil New Year, May Day, Krishna Jayanthi, Ganesh Chaturthi, Ayudha Pooja, Deepavali, and Christmas.
+- Offices observe closure on these declared dates.
+
+3.3 OPTIONAL / RESTRICTED HOLIDAYS (RH)
+- 2026 Declared Optional List:
+  * Telugu New Year's Day: March 19, 2026
+  * Bakrid: May 28, 2026
+  * Onam: August 26, 2026
+- Employees may select up to 2 optional holidays per year with prior manager approval at least 5 working days in advance.
+
+3.4 SHIFT-SPECIFIC HOLIDAYS
+- Night Shift employees are eligible for dedicated holidays (such as the Sep 10 Night Shift Holiday and Oct 02 Night Shift Gandhi Jayanti) aligned with their rotational schedules.
+
+4. UPCOMING 2027 PREVIEW (INDICATIVE CALENDAR)
+- 2027-01-26: Holi (Night Shift)
+- 2027-03-22: Good Friday (Day Shift)
+- 2027-05-01: Independence Day (Day Shift)
+- 2027-08-15: Gandhi Jayanti (Day Shift)
+- 2027-10-02: Diwali (Night Shift)
+- 2027-10-29: Christmas Day (Day Shift)
+
+5. COMPENSATORY OFF (COMP-OFF) FOR HOLIDAY WORK
+- Employees required to work on any of the above declared holidays due to critical production or deployment requirements must obtain prior manager approval.
+- Working 7+ hours on a declared holiday earns a 1.0 Day Comp-Off credit. Working 4-6 hours earns a 0.5 Day Comp-Off credit.
+- Comp-off credits must be applied within 7 days and utilized within 60 days of accrual.
+

@@ -1,0 +1,74 @@
+KRYPTOS - COMPREHENSIVE LEAVE TYPES & REGULATIONS POLICY
+
+Document ID: HR-POL-012
+Version: 2.0
+Category: Leave Management & Employee Benefits
+Effective Date: 2026-01-01
+Status: Active Official Policy
+
+1. PURPOSE & OBJECTIVE
+This policy provides a comprehensive, official guide to all leave categories available to Kryptos employees, outlining eligibility, accrual rates, application timelines, approval protocols, and deduction guidelines.
+
+2. LEAVE TYPES & ENTITLEMENTS
+
+2.1 CASUAL LEAVE (CL)
+- Purpose: Intended for personal emergencies, urgent private matters, or unplanned short-term absences.
+- Entitlement: 12 days per calendar year, credited pro-rata (1 day per completed month).
+- Application Window: Advance notice of at least 24 hours where possible; for unexpected emergencies, intimation must be provided to the Reporting Manager by 10:00 AM on the day of absence.
+- Maximum Consecutive Days: Generally, casual leave cannot be taken for more than 3 consecutive working days at a stretch.
+- Clubbing & Carry-Forward: Cannot be combined with Earned Leave. Unused Casual Leaves lapse at the end of each calendar year (non-cumulative and non-encashable).
+
+2.2 SICK / MEDICAL LEAVE (SL)
+- Purpose: Provided to support employees recovering from illness, injury, or medical appointments.
+- Entitlement: 12 days per calendar year (1 day credited per month).
+- Medical Certificate Rule: If sick leave extends beyond two (2) consecutive working days, an official medical fitness certificate signed by a licensed medical practitioner must be uploaded to the portal upon resuming duty.
+- Advance Notice: For planned medical procedures, inform the manager at least 3 days in advance. For sudden illness, notify before 10:00 AM.
+- Carry-Forward: Unused Sick Leave does not carry forward and cannot be encashed.
+
+2.3 EARNED LEAVE (EL) / ANNUAL / PRIVILEGE LEAVE
+- Purpose: Long-term planned leaves for rest, vacation, family commitments, or travel.
+- Entitlement: 15 days per year, accrued after completion of 6 months of continuous service.
+- Advance Notice: Must be applied at least 7 to 14 days in advance via the HRMS portal and requires prior manager approval.
+- Minimum Duration: Minimum 3 consecutive working days per request.
+- Carry-Forward & Encashment: Up to 30 unutilized Earned Leaves can be carried forward to the following calendar year. Accumulated EL can be encashed during separation/Full & Final (F&F) settlement.
+
+2.4 COMPENSATORY OFF (COMP-OFF)
+- Purpose: Granted to employees who work on declared weekly offs (Saturdays/Sundays) or public holidays upon prior written request or approval from their Reporting Manager.
+- Claiming Window: Must be requested on the portal within 7 days of the work performed.
+- Validity: A Comp-Off credit must be utilized within sixty (60) calendar days from the date it was earned, after which it automatically expires.
+- Maximum Limit: Maximum 2 comp-offs can be accumulated at any given point in time.
+
+2.5 MATERNITY LEAVE (ML)
+- Eligibility: Female employees who have worked for at least 80 days in the 12 months preceding expected delivery (Maternity Benefit Act).
+- Entitlement: 26 weeks (182 calendar days) of paid leave for up to two surviving children. Up to 8 weeks can be taken prior to the expected delivery date.
+- Additional Benefits: Up to 6 weeks paid leave in case of unfortunate miscarriage or medical termination of pregnancy.
+- Documentation: Medical certificate stating the expected delivery date must be submitted at least 30 days prior to commencement.
+
+2.6 PATERNITY LEAVE (PL)
+- Eligibility: All confirmed full-time male employees.
+- Entitlement: 5 continuous working days of fully paid leave upon the birth of a child.
+- Utilization Window: Can be availed in a single spell within six (6) months from the date of childbirth. Birth certificate must be submitted.
+
+2.7 BEREAVEMENT LEAVE
+- Purpose: Compassionate leave provided to grieve and attend to arrangements in the event of the loss of an immediate family member.
+- Entitlement: Up to 5 consecutive working days for immediate family members (spouse, children, parents, siblings). Up to 3 days for extended family (grandparents, parents-in-law).
+- Pay Status: Fully paid leave, not deducted from annual or casual leave balances.
+
+2.8 SPECIAL & OCCASION LEAVES
+- Marriage Leave: 3 days of special paid leave for an employee's own wedding (confirmed employees).
+- Spouse Birthday Leave: 1 day of special leave permissible on the spouse's birthday as per Kryptos portal benefits.
+
+2.9 LOSS OF PAY (LOP) / LEAVE WITHOUT PAY (LWOP)
+- Definition: Any absence that exceeds available leave balances, unapproved absence, or failure to submit timely regularizations.
+- Calculation: Daily salary deduction is calculated as: Gross Monthly Salary / 30 * Number of LOP Days.
+- Impact: Prolonged unauthorized LOP may impact probation confirmation, appraisal cycles, and service longevity.
+
+3. SANDWICH LEAVE & CLUBBING RULES
+- Sandwich Rule: If an employee applies for leave on Friday and Monday (or on the days immediately preceding and following a declared public holiday or weekend), intervening non-working days (Saturdays, Sundays, or Holidays) will NOT be deducted as leaves, provided the employee has active leave balances and prior approval. If the absence is unapproved or falls under LOP, intervening days may be counted under the sandwich deduction policy.
+- Inter-Type Clubbing: Casual Leave cannot be clubbed with Earned Leave. Sick Leave may be combined with Earned Leave upon submission of valid medical proof.
+
+4. APPLICATION & APPROVAL GOVERNANCE
+- All leave requests must be logged through the self-service HRMS portal.
+- Verbal, email, or WhatsApp intimations are courtesy notices and do not substitute official portal submissions.
+- Reporting Managers are required to approve or reject pending leave requests within 48 hours of submission.
+

@@ -1,0 +1,32 @@
+KRYPTOS INTERNAL JOB POSTINGS (IJP) & EMPLOYEE REFERRAL POLICY
+
+Document ID: KRYPTOS-POL-IJP-2026
+Version: 1.2
+Category: Talent Mobility & Recruitment Governance
+Status: Official Active Policy
+Organization: Kryptos Technologies
+
+1. PURPOSE & PRINCIPLES
+Kryptos Technologies champions internal career progression through Internal Job Postings (IJP) and encourages existing team members to recommend qualified industry professionals through the Employee Referral Program (ERP).
+
+2. INTERNAL JOB POSTINGS (IJP) GUIDELINES
+- Eligibility:
+  * Employees must have completed a minimum of twelve (12) consecutive months in their current role.
+  * Must hold a minimum performance rating of 'Meets Expectations' (Rating 3+) in the previous appraisal cycle.
+  * Must not be currently serving a Performance Improvement Plan (PIP) or formal disciplinary inquiry.
+- Application Process:
+  * Open vacancies are published on the Kryptos Portal under CarrierSite / IJP.
+  * Employees apply directly through the portal; intimation to the current reporting manager is automated upon shortlisting.
+  * If selected, the maximum transition/release period from the existing team is thirty (30) calendar days.
+
+3. EMPLOYEE REFERRAL BONUS (ERB) SLABS
+When a candidate referred by an employee is hired and completes the mandatory 90-day retention period, the referring employee receives an Employee Referral Bonus credited with regular payroll:
+- Band 1 (Junior Software Engineers / QA / Trainees): ₹15,000
+- Band 2 (Software Engineers / Senior Engineers / Leads): ₹25,000
+- Band 3 (Architects / Technical Project Managers / DevOps Specialists): ₹40,000
+- Band 4 (Engineering Managers / Directors / Niche AI/Data Specialists): ₹50,000
+
+4. EXCLUSIONS & RESTRICTIONS
+- HR Talent Acquisition team members, Hiring Managers for their direct open vacancies, and Vice Presidents/Executive Directors are ineligible for referral bonuses.
+- The candidate's resume must be registered in the Kryptos Portal referral database prior to any direct application or agency submission.
+

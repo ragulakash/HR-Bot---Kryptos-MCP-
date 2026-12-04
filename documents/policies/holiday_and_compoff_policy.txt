@@ -1,0 +1,38 @@
+PUBLIC HOLIDAYS AND COMPENSATORY OFF (COMP-OFF) POLICY
+
+Document ID: HR-POL-011
+Version: 1.0
+Category: Attendance & Benefits
+Status: Official HR Policy
+
+1. PURPOSE
+This policy explains the organization's declared public holiday calendar and sets forth the criteria for earning and utilizing Compensatory Off (Comp-Off) for weekend or holiday work.
+
+2. ANNUAL HOLIDAY SCHEDULE (OFFICIAL 2026 CALENDAR)
+- The company publishes an annual holiday schedule consisting of paid national, regional, and festival holidays:
+  * Mandatory National Holidays: Republic Day (Jan 26), Independence Day (Aug 15), Mahatma Gandhi's Birthday (Oct 02).
+  * Major Declared Regional Holidays: New Year's Day (Jan 01), Pongal (Jan 15), Thiruvalluvar Day (Jan 16), Good Friday (Apr 03), Tamil New Year's Day (Apr 14), May Day (May 01), Krishna Jayanthi (Sep 04), Ganesh Chaturthi (Sep 14), Ayudha Pooja (Oct 19), Deepavali (Nov 09), Christmas (Dec 25).
+  * Shift-Specific Holidays: Special Night Shift holiday on Sep 10 and night-shift observance for Gandhi Jayanti (Oct 02).
+- The list of declared holidays is accessible in the HR portal under the Company Calendar section and via the AI Assistant (`get_upcoming_holidays`).
+
+3. RESTRICTED / OPTIONAL HOLIDAYS (2026)
+- 2026 Optional Holidays: Telugu New Year's Day (March 19), Bakrid (May 28), Onam (August 26).
+- Employees are eligible to select up to 2 Restricted Holidays (RH) from the declared optional list each year, subject to advance intimation and manager approval at least 5 working days prior.
+
+4. COMPENSATORY OFF (COMP-OFF) ELIGIBILITY
+- When business emergencies, production deployments, or critical client deliverables require an employee to work on a scheduled weekend (Saturday/Sunday) or declared public holiday, the employee is eligible for Compensatory Off.
+- Prior written authorization from the reporting manager and Department Head is mandatory before undertaking holiday or weekend work.
+- Minimum Working Hours for Comp-Off:
+  * Full-Day Comp-Off: Requires a minimum of 7 hours of logged working time on the holiday.
+  * Half-Day Comp-Off: Requires between 4 to 6 hours of logged working time on the holiday.
+  * Work under 4 hours does not qualify for compensatory time off.
+
+5. ACCRUAL AND UTILIZATION RULES
+- Comp-off credits must be claimed on the HRMS portal within 7 days of performing the weekend/holiday work.
+- Once approved by the manager, the earned comp-off must be utilized within 60 calendar days from the date of accrual.
+- Any unutilized comp-off credit expires automatically after 60 days.
+- Comp-off balances cannot be encashed or exchanged for monetary compensation.
+
+6. CANCELLATION AND QUERIES
+For discrepancies in comp-off accruals or holiday schedules, contact attendance-support@company.com or your HR Business Partner.
+

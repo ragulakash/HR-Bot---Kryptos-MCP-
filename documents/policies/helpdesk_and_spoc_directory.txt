@@ -1,0 +1,48 @@
+KRYPTOS HELPDESK, SPOC DIRECTORY & GRIEVANCE REDRESSAL POLICY
+
+Document ID: KRYPTOS-POL-DIR-2026
+Version: 1.5
+Category: Workplace Governance & Employee Support
+Status: Official Active Policy
+Organization: Kryptos Technologies
+
+1. PURPOSE & OVERVIEW
+This directory lists the official Single Points of Contact (SPOCs), service level agreements (SLAs), and escalation matrices for all workplace, technical, administrative, and statutory employee needs across Kryptos Technologies.
+
+2. OFFICIAL HELPDESK & DEPARTMENT DIRECTORY
+
+A. HR Operations & Leave Desk:
+- Scope: Leave entitlement disputes, attendance regularization escalations, PF/UAN queries, ESI, onboarding documents, and exit clearances.
+- Email: hr@kryptosinfosys.com / hrops@kryptosinfosys.com
+- SLA: 24 to 48 business hours
+- Escalation: Head of People Operations (peoplehead@kryptosinfosys.com)
+
+B. IT Infrastructure & Systems Helpdesk:
+- Scope: Laptop allocation, hardware malfunctions, monitor/docking accessories, VPN configuration, email password resets, and software licenses.
+- Email: helpdesk@kryptosinfosys.com / ithelpdesk@kryptosinfosys.com
+- Phone / Extension: +91-44-6600-1122 (Ext. 101)
+- SLA: Critical (4 hours), Medium (24 hours), General (48 hours)
+
+C. Facilities, Admin & Transport Services:
+- Scope: Office access badges, visitor management, cafeteria, cab/transport routes, workstation seating allocation, and parking permits.
+- Email: facilities@kryptosinfosys.com / admin@kryptosinfosys.com
+- SLA: 24 business hours
+
+D. Payroll & Compensation Desk:
+- Scope: Form 16, tax declarations, investment proofs, bank account updates, and full & final (F&F) settlements.
+- Email: payroll@kryptosinfosys.com
+- Cutoff: 20th of every calendar month for investment proof and banking detail modifications.
+
+E. Internal Complaints Committee (POSH - Prevention of Sexual Harassment):
+- Scope: Confidential reporting of workplace sexual harassment, hostile work environments, or discriminatory harassment.
+- Presiding Officer: Dr. Sumathi R (Senior Director, Human Resources)
+- External Member: Adv. Rekha Raman (High Court Advocate & NGO Representative)
+- Dedicated Confidential Email: posh@kryptosinfosys.com
+- Protection: Strict non-retaliation and zero-tolerance policy. Preliminary inquiry initiated within 7 working days.
+
+3. HOW TO RAISE A TICKET VIA HRMS PORTAL
+- Navigate to Kryptos Portal -> HelpDesk -> Raise New Ticket.
+- Select Category (HR, IT, Admin, Payroll, Facilities).
+- Assign Priority (Low, Medium, High, Critical).
+- Attach screenshots or error logs and submit for automated tracking and SLA alerts.
+

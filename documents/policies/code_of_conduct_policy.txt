@@ -1,0 +1,38 @@
+CODE OF CONDUCT AND WORKPLACE ETHICS POLICY
+
+Document ID: HR-POL-007
+Version: 1.0
+Category: Governance & Ethics
+Status: Official HR Policy
+
+1. PURPOSE
+This policy establishes the standards of professional integrity, workplace decorum, and legal ethics expected from all employees, interns, contractors, and leadership.
+
+2. PROFESSIONAL INTEGRITY AND RESPECT
+- All team members are expected to interact with colleagues, clients, and partners with courtesy, honesty, and professional dignity.
+- Discrimination based on race, religion, gender, age, disability, sexual orientation, or regional background is strictly prohibited.
+
+3. EQUAL OPPORTUNITY AND POSH (PREVENTION OF SEXUAL HARASSMENT)
+- The company maintains a zero-tolerance stance against sexual harassment in any form (physical, verbal, non-verbal, electronic, or visual).
+- In compliance with the POSH Act, an Internal Complaints Committee (ICC) is formally constituted to investigate complaints impartially, strictly maintaining claimant confidentiality.
+- Any aggrieved individual can file a formal grievance directly to the ICC via icc-concerns@company.com or through the anonymous grievance portal.
+
+4. CONFLICTS OF INTEREST AND OUTSIDE EMPLOYMENT
+- Employees must avoid any activity, investment, or association that interferes with their ability to perform their duties impartially.
+- Dual employment (moonlighting) or providing consulting services to direct competitors or clients without prior written HR authorization is strictly prohibited.
+
+5. CONFIDENTIALITY AND INTELLECTUAL PROPERTY
+- Employees must maintain strict confidentiality regarding company proprietary software, trade secrets, algorithmic models, financial data, and client information.
+- All intellectual property (code, patents, documentation, designs) created during employment belongs exclusively to the company.
+- Non-disclosure obligations remain binding even after resignation or termination of employment.
+
+6. ACCEPTABLE USE OF IT ASSETS
+- Company laptops, email servers, and internet connectivity are designated primarily for business activities.
+- Downloading unapproved third-party software, cracked licenses, or visiting prohibited websites is considered a critical security violation.
+
+7. WHISTLEBLOWER PROTECTION
+- Employees who report fraudulent activities, financial mismanagement, or safety violations in good faith are protected from retaliation, demotion, or unfavorable treatment.
+
+8. DISCIPLINARY ACTIONS
+Violations of this Code of Conduct will be thoroughly investigated and may result in disciplinary penalties ranging from written warnings to immediate termination with cause.
+

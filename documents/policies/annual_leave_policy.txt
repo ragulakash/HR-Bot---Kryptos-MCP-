@@ -1,0 +1,37 @@
+KRYPTOS - ANNUAL LEAVE POLICY
+
+Document ID: HR-POL-001
+Version: 1.0
+Category: Leave Management
+Status: Official HR Policy
+
+1. PURPOSE
+This policy describes the process for requesting and managing annual leave at Kryptos.
+
+2. ELIGIBILITY
+Employees must refer to their employment agreement and applicable company leave rules to determine their annual leave entitlement.
+
+3. LEAVE APPLICATION
+Employees should submit annual leave requests through the HR self-service portal.
+
+Each request must include:
+- Employee ID
+- Leave start date
+- Leave end date
+- Reason for leave
+
+4. APPROVAL PROCESS
+Annual leave requests require approval from the employee's reporting manager.
+
+Submitting a leave request does not mean that the request has been approved.
+
+5. LEAVE BALANCE
+Employees can check their available leave balance through the HR self-service portal.
+
+The HR system is the authoritative source for individual employee leave balances.
+
+6. CANCELLATION
+Employees should contact their HR department or use the HR portal to request cancellation of an existing leave application.
+
+7. SUPPORT
+For questions about this policy, employees should contact the HR department.

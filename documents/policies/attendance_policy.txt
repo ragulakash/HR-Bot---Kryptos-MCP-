@@ -1,0 +1,51 @@
+KRYPTOS ATTENDANCE AND REGULARIZATION POLICY
+
+Document ID: KRYPTOS-POL-ATT-2026
+Version: 2.1
+Category: Attendance Management & Workplace Governance
+Status: Official Active Policy
+Organization: Kryptos Technologies
+
+1. PURPOSE & SCOPE
+This policy establishes official guidelines for recording employee attendance, standard work hours, core timings, biometric/portal punches, attendance regularizations, and supervisor approval workflows across all Kryptos offices and branch locations. This policy applies to all full-time employees, probationers, contract professionals, and interns.
+
+2. STANDARD WORKING HOURS & CORE TIMINGS
+- Standard Hours: All full-time employees are required to complete a minimum of 8 effective working hours per business day (40 hours per week, Monday through Friday, unless designated on special roster shifts).
+- Core Office Hours: Standard business hours are 09:00 AM to 06:00 PM with a designated 60-minute lunch/break window.
+- Grace Period: A 15-minute grace period (up to 09:15 AM) is permitted for morning login. Arrival after 09:15 AM is classified as Late Arrival.
+- Minimum Half-Day Hours: A minimum of 4.0 effective working hours is required to qualify for half-day attendance. Any recorded time under 4.0 hours is logged as Absent.
+
+3. ATTENDANCE CAPTURE & RECORDING
+- Mandatory Punching: Employees must log attendance daily via official biometric readers at office turnstiles or through the designated Kryptos HRMS Employee Self-Service (ESS) Portal.
+- Dual Punch Requirement: Both Check-In and Check-Out timestamps are mandatory. A single punch without a corresponding out-punch is treated as an incomplete attendance record ("Missing Punch").
+- Remote / Field Employees: Employees operating under approved Work From Home (WFH) or Outdoor Duty (OD) must check in and check out through the mobile/web ESS portal with geo-tagging or manager sign-off.
+
+4. ATTENDANCE REGULARIZATION GUIDELINES
+When an employee encounters unavoidable attendance exceptions, they must submit a formal Attendance Regularization Request through the Kryptos ESS Portal under one of the 6 authorized categories:
+
+- Category 1: Missing Punch (MISS_PUNCH - ID 1):
+  Applicable when an employee was present and worked the full shift but missed either the Check-In or Check-Out biometric scan due to reader glitch, forgetfulness, or offsite meeting.
+- Category 2: Late Arrival (LATE_ARRIVAL - ID 2):
+  Applicable when arriving after the 15-minute morning grace period (after 09:15 AM) due to transit delays or personal emergencies, subject to fulfilling 8 working hours or manager approval.
+- Category 3: Early Leave (EARLY_LEAVE - ID 3):
+  Applicable when leaving before 06:00 PM due to urgent personal obligations, medical appointments, or client visits.
+- Category 4: Outdoor Duty / On-Duty (OD - ID 4):
+  Applicable when attending external client locations, government offices, off-site workshops, or business conferences on official Kryptos duty.
+- Category 5: Work From Home (WFH - ID 5):
+  Applicable when approved to work remotely under emergency circumstances or formal hybrid policy.
+- Category 6: Others (Others - ID 17):
+  Applicable for special circumstances such as system maintenance downtime, bad weather advisories, or administrative exceptions.
+
+5. REGULARIZATION RULES, LIMITS & TIMELINES
+- Submission Window: Employees must submit regularization requests within three (3) working days of the attendance anomaly.
+- Monthly Limit: An employee is permitted a maximum of three (3) attendance regularizations per calendar month. Requests exceeding 3 within a single month require secondary escalation and HR Head approval.
+- Payroll Cutoff: All attendance regularizations for the current billing cycle must be submitted and approved by the 25th of the month. Regularizations submitted after the 25th will not be processed for the current pay cycle and will be treated as Loss of Pay (LOP) or leave deduction until retrospective settlement.
+- Unregularized Records: Any attendance record showing zero hours (ABSENT) or single punch without an approved regularization before cutoff will automatically trigger an automated deduction of Casual Leave (CL) or Loss of Pay (LOP).
+
+6. APPROVAL WORKFLOW & MANAGER RESPONSIBILITIES
+- Direct Reporting Managers are responsible for reviewing and taking action (Approve / Reject) on team regularization requests within 48 hours of submission.
+- Managers must review employee remarks and punch timestamps to ensure integrity before approving.
+- HR Management reserves the right to audit regularization frequency and flag habitual non-compliance for formal performance and workplace conduct counseling.
+
+7. GRIEVANCE & HR ASSISTANCE
+For biometric machine errors, portal access locks, or regularization disputes, employees should contact HR Operations via the HR Helpdesk portal or email hr@kryptosinfosys.com.

@@ -1,0 +1,35 @@
+SEPARATION, RESIGNATION AND NOTICE PERIOD POLICY
+
+Document ID: HR-POL-009
+Version: 1.0
+Category: Offboarding & Separation
+Status: Official HR Policy
+
+1. PURPOSE
+This policy standardizes the procedures for voluntary resignations, contractual notice periods, handover documentation, and Full and Final (F&F) settlement processing.
+
+2. RESIGNATION INITIATION
+- Employees intending to resign must formally submit their resignation via the HR self-service portal, followed by an intimation email to their reporting manager and HR department.
+- The date of submission on the HR portal is recorded as the official date of notice commencement.
+
+3. NOTICE PERIOD REQUIREMENTS
+- Probationary Employees / Trainees: Required notice period is 30 calendar days.
+- Confirmed Employees (Individual Contributors & Specialists): Required notice period is 60 calendar days (2 months).
+- Senior Management & Leadership Roles (Manager, Lead, Director and above): Required notice period is 90 calendar days (3 months).
+
+4. NOTICE PERIOD WAIVER AND BUYOUT
+- Shortening or early release from the notice period is subject to operational feasibility, complete handover sign-off, and mutual consent from the Department Head and HR.
+- In cases where the employee requests early release, the remaining notice period must be compensated through a notice buyout calculated on basic salary.
+- Paid annual leave balances cannot be adjusted against the mandatory notice period unless specifically authorized in writing by HR management.
+
+5. PROJECT HANDOVER AND ASSET CLEARANCE
+- The resigning employee must prepare an exhaustive knowledge transfer (KT) document, commit pending code changes, and conduct KT sessions with the designated replacement team member.
+- Prior to the Last Working Day (LWD), all company property (laptop, chargers, security badges, corporate SIM/hardware tokens) must be returned to the IT and Admin departments.
+
+6. FULL AND FINAL (F&F) SETTLEMENT
+- The Full and Final settlement statement will be calculated and processed within 30 to 45 calendar days following the Last Working Day (LWD).
+- F&F components include unpaid salary, encashment of eligible unused annual leave, gratuity (if eligible after 5 years of continuous service), deductions for unserved notice or loan advances, and issuance of Relieving and Experience certificates.
+
+7. EXIT INTERVIEW
+- Resigning employees are invited to participate in a confidential exit interview with the HR Operations team to share constructive feedback and organizational insights.
+

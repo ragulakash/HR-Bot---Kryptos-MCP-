@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workplace AI Assistant</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Marked.js for Markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- DOMPurify for security -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+  <!-- Google Fonts: Poppins (HRMS Portal Standard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind Custom Colors for HRMS Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            portal: {
+              blue: '#0066B3',
+              hoverblue: '#005292',
+              orange: '#F0652B',
+              hoverorange: '#d9531e',
+              bg: '#F4F6F9',
+              sidebar: '#0066B3'
+            },
+            hrms: {
+              50: '#f0f7fc',
+              100: '#e1eef8',
+              200: '#b8daf0',
+              300: '#8ec3e8',
+              400: '#3d98d8',
+              500: '#0066B3', // Official Portal Royal Blue
+              600: '#005292',
+              700: '#004377',
+              800: '#00335c',
+              900: '#00223e',
+            },
+            coral: {
+              500: '#F0652B', // HRMS Portal Orange Pill
+              600: '#d9531e',
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #F4F6F9; }
+    .prose ul { list-style-type: disc; margin-left: 1.25rem; margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .prose ol { list-style-type: decimal; margin-left: 1.25rem; margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .prose strong { color: #1e293b; font-weight: 600; }
+    .prose p { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .sidebar-scrollbar::-webkit-scrollbar { width: 4px; }
+    .sidebar-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+  
+    details summary { cursor: pointer; user-select: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary:focus { outline: none; }
+    
+  </style>
+</head>
+<body class="bg-[#F4F6F9] text-slate-800 h-screen flex flex-col overflow-hidden">
+
+  <!-- Top Navigation Bar (Official HRMS Portal Header) -->
+  <header class="bg-white border-b border-slate-200/80 px-6 py-2.5 flex items-center justify-between shadow-xs flex-shrink-0 z-20">
+    <!-- Brand Logo -->
+    <div class="flex items-center space-x-4">
+      <img 
+        src="https://interviewtavus.blob.core.windows.net/interviewtavus/company-assets/comp_0a4f12b177f6496d/logo.png?se=2036-11-07T07%3A23%3A36Z&sp=r&sv=2023-11-03&sr=b&sig=0IrJInXKi7F3BCDkwdXt5KiWxXZvGl1tMrvQcOV%2Blgc%3D" 
+        alt="Kryptos Info Sys" 
+        class="h-9 w-auto object-contain cursor-pointer"
+        title="Kryptos Info Sys"
+      />
+    </div>
+
+    <!-- Status, Action Buttons & User Profile -->
+    <div class="flex items-center space-x-3 sm:space-x-4">
+      <div class="hidden lg:flex items-center space-x-2 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs px-3 py-1.5 rounded-lg font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Connected</span>
+      </div>
+
+      <!-- Token Config Button -->
+      <!-- Weekly Report Mail Button -->
+        <button onclick="openMailModal()" class="flex items-center space-x-1.5 bg-[#0066B3]/10 hover:bg-[#0066B3]/20 text-[#0066B3] border border-[#0066B3]/30 text-xs px-3 py-1.5 rounded-lg font-medium transition cursor-pointer" title="Send Weekly Timesheet Deficit & Project Updates Report">
+          <i class="fa-solid fa-paper-plane text-[#0066B3]"></i>
+          <span>Weekly Report Mail</span>
+        </button>
+
+        <button onclick="toggleTokenModal()" class="flex items-center space-x-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs px-3 py-1.5 rounded-lg font-medium transition border border-slate-300">
+        <i class="fa-solid fa-key text-slate-500"></i>
+        <span id="tokenBtnLabel">Token Config</span>
+      </button>
+
+      <!-- Auto-Regularization Button (compact icon button right after token) -->
+      <button onclick="openAutoRegularizationModal()" class="w-8 h-8 flex items-center justify-center bg-[#0066B3] hover:bg-[#005292] text-white rounded-lg transition relative shadow-sm" title="Automated Regularization Agent">
+        <i class="fa-solid fa-wand-magic-sparkles text-amber-200 text-xs"></i>
+        <span id="autoRegCountBadge" class="absolute -top-1 -right-1 bg-[#F0652B] text-white text-[9px] font-mono px-1 py-0.2 rounded-full leading-tight font-bold">⚡</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- Left Sidebar: Manager & Employee Prompt Actions -->
+    <aside class="w-80 bg-white border-r border-slate-200 flex flex-col flex-shrink-0 hidden md:flex shadow-xs z-10">
+      <div class="p-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0066B3] flex items-center space-x-1.5">
+            <i class="fa-solid fa-bolt text-[#F0652B]"></i>
+            <span>Prompt Actions</span>
+          </span>
+          <p class="text-[11px] text-slate-500 mt-0.5">Click any action below to query live portal data:</p>
+        </div>
+        <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-rose-600 transition flex items-center space-x-1 px-1.5 py-1 rounded hover:bg-white" title="Clear Chat History">
+          <i class="fa-regular fa-trash-can text-[11px]"></i>
+          <span>Clear</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-4">
+
+        <!-- Section: Weekly Executive Reports & Mail Automation -->
+        <div>
+          <span class="text-[11px] font-bold text-[#0066B3] uppercase tracking-wider flex items-center space-x-1.5 mb-2 px-1">
+            <i class="fa-solid fa-paper-plane text-[#0066B3]"></i>
+            <span>Weekly Executive Mail</span>
+          </span>
+          <div class="space-y-1.5">
+            <button onclick="openMailModal()" class="w-full text-left p-2.5 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-[#0066B3]/30 transition group shadow-2xs">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-[#0066B3] flex items-center">
+                  <i class="fa-solid fa-file-pdf mr-1.5 text-rose-500"></i>Send Weekly Report (2 PDFs)
+                </p>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#0066B3] text-white">Mail</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-0.5">Timesheet Deficit &amp; Projects (Highest to Lowest)</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 2: Attendance & WFH -->
+        <div>
+          <span class="text-[11px] font-bold text-[#F0652B] uppercase tracking-wider flex items-center space-x-1.5 mb-2 px-1">
+            <i class="fa-solid fa-business-time text-[#F0652B]"></i>
+            <span>Attendance & WFH</span>
+          </span>
+          <div class="space-y-1.5">
+            <button onclick="openAutoRegularizationModal()" class="w-full text-left p-2.5 rounded-xl bg-orange-50/70 hover:bg-orange-100/70 border border-[#F0652B]/30 transition group shadow-2xs">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-[#F0652B] flex items-center">
+                  <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Auto-Regularization Agent
+                </p>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#F0652B] text-white">Agent</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-0.5">Timesheet cross-check & approve/reject</p>
+            </button>
+            <button onclick="sendPredefined('Do I have any pending attendance regularizations?')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50/60 border border-slate-200 hover:border-orange-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-[#F0652B]">Pending Attendance Issues</p>
+              <p class="text-[11px] text-slate-500">Finds missed punches & approval status</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 6: Today's Attendance & Summaries (Role-Based) -->
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center space-x-1.5 mb-2 px-1">
+            <i class="fa-solid fa-calendar-check text-[#0066B3]"></i>
+            <span>Today's Attendance</span>
+          </span>
+          <div class="space-y-1.5">
+            <button onclick="sendPredefined('Give me today\'s attendance summary (Leaves & WFH)')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-[#0066B3]">Today's Attendance Overview</p>
+              <p class="text-[11px] text-slate-500">Full daily summary of Leaves & WFH</p>
+            </button>
+            <button onclick="sendPredefined('Give me today\'s executive summary covering active project health, milestones, attendance, and pending regularizations')" class="w-full text-left p-2.5 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-blue-200 transition group shadow-2xs">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-[#0066B3] flex items-center">
+                  <i class="fa-solid fa-chart-line mr-1.5"></i>Daily Executive Briefing
+                </p>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#F0652B] text-white">Live</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-0.5">Projects, milestones, leaves & regularizations</p>
+            </button>
+            <button onclick="sendPredefined('Who is on leave today?')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-[#0066B3]">Today's Leaves</p>
+              <p class="text-[11px] text-slate-500">Employee leave roster & pending approvals</p>
+            </button>
+            <button onclick="sendPredefined('Who is working from home today?')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-[#0066B3]">Today's WFH Roster</p>
+              <p class="text-[11px] text-slate-500">Employees working remotely today</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Intervals Timesheets & 40h Compliance -->
+        <div>
+          <span class="text-[11px] font-bold text-indigo-600 uppercase tracking-wider flex items-center space-x-1.5 mb-2 px-1">
+            <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i>
+            <span>Intervals Timesheets</span>
+          </span>
+          <div class="space-y-1.5">
+            <!-- Weekly Timesheet Deficit (Last Week) -->
+            <button onclick="sendPredefined('Who is short of weekly timesheets for 40 hours for last week?')" class="w-full text-left p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100/70 border border-indigo-200/80 transition group shadow-2xs">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-indigo-700 flex items-center">
+                  <i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-500"></i>Weekly Deficit (Last Week)
+                </p>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-600 text-white">40h SLA</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-0.5">Under-allocated resources (&lt; 40h target)</p>
+            </button>
+            
+            <!-- Weekly Timesheet Deficit (This Week) -->
+            <button onclick="sendPredefined('Show weekly timesheet deficit for this week')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200 hover:border-indigo-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-indigo-600">Weekly Deficit (This Week)</p>
+              <p class="text-[11px] text-slate-500">In-progress team timesheet target tracker</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Intervals Tasks & Projects -->
+        <div>
+          <span class="text-[11px] font-bold text-blue-600 uppercase tracking-wider flex items-center space-x-1.5 mb-2 px-1">
+            <i class="fa-solid fa-list-check text-blue-600"></i>
+            <span>Tasks & Project Health</span>
+          </span>
+          <div class="space-y-1.5">
+            <!-- Recent Task (Latest Only) -->
+            <button onclick="sendPredefined('What is the recent task of Mohamed Yousuf S?')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-blue-600">Recent Task (Latest Only)</p>
+              <p class="text-[11px] text-slate-500">Fetch latest assigned task of a team member</p>
+            </button>
+
+            <!-- All Tasks of Employee -->
+            <button onclick="sendPredefined('List active tasks of Mohamed Yousuf S')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-blue-600">All Tasks of Employee</p>
+              <p class="text-[11px] text-slate-500">Full task list with status, priority & hours</p>
+            </button>
+
+            <!-- Project Updates (EV-Hub) -->
+            <button onclick="sendPredefined('Can you summarize the latest updates on Product Development (EV - Hub)?')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-blue-600">Live Project Updates (EV-Hub)</p>
+              <p class="text-[11px] text-slate-500">20–40 word health, hours & contributors</p>
+            </button>
+
+            <!-- Ongoing Projects List -->
+            <button onclick="sendPredefined('List all ongoing active projects in Intervals')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-blue-600">Active Projects List</p>
+              <p class="text-[11px] text-slate-500">Client & internal project portfolio</p>
+            </button>
+
+            <!-- Milestones -->
+            <button onclick="sendPredefined('Show upcoming project milestones and deadlines')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-blue-600">Project Milestones</p>
+              <p class="text-[11px] text-slate-500">Upcoming deliverables & deadlines</p>
+            </button>
+
+            <!-- Clients Directory -->
+            <button onclick="sendPredefined('Show active clients tracked in Intervals')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-200 transition group shadow-2xs">
+              <p class="text-xs font-semibold text-slate-800 group-hover:text-blue-600">Clients & Customers</p>
+              <p class="text-[11px] text-slate-500">Client organizations tracked in Intervals</p>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Info -->
+      <div class="p-3 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 flex items-center justify-between">
+        <span class="font-medium text-[#0066B3]">Hitayu HRMS Portal</span>
+        <span class="font-mono text-slate-400">KIT053</span>
+      </div>
+    </aside>
+
+    <!-- Right Side: HRMS Portal Canvas Area -->
+    <main class="flex-1 flex flex-col bg-[#F4F6F9] overflow-hidden">
+      
+      <!-- Page Header Banner (Matching HRMS Portal Screenshot) -->
+      <div class="px-6 py-4 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center text-[#0066B3] shadow-xs">
+            <i class="fa-solid fa-shield-halved text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-slate-800 leading-tight">HR User List & Workplace Assistant</h2>
+            <p class="text-xs text-slate-500">Manage and monitor all workplace queries, employee policies, and attendance.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main White Card Container (Houses Chat Conversation) -->
+      <div class="mx-6 mb-4 flex-1 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+        
+        <!-- Messages Stream -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 custom-scrollbar">
+          
+          <!-- Welcome Card -->
+          <div id="welcomeCard" class="max-w-2xl mx-auto bg-slate-50/70 rounded-2xl p-6 border border-slate-200/80 text-center my-auto">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-[#0066B3] text-white flex items-center justify-center text-2xl mb-4 shadow-md shadow-blue-200">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900 mb-1">HR Workplace Assistant</h2>
+            <p class="text-xs text-slate-500 mb-4 max-w-md mx-auto">
+              Query live leave balances, attendance regularizations, payroll guidelines, and biometric timesheets.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button onclick="sendPredefined('Who is short of weekly timesheets for 40 hours for last week?')" class="px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold border border-indigo-200 transition shadow-xs flex items-center">
+                <i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-500"></i>Weekly 40h Deficit
+              </button>
+              <button onclick="sendPredefined('What is the recent task of Mohamed Yousuf S?')" class="px-3 py-1.5 rounded-full bg-white hover:bg-blue-50 text-[#0066B3] text-xs font-medium border border-blue-200 transition shadow-xs">
+                📌 Recent Task
+              </button>
+              <button onclick="sendPredefined('Can you summarize the latest updates on Product Development (EV - Hub)?')" class="px-3 py-1.5 rounded-full bg-white hover:bg-blue-50 text-[#0066B3] text-xs font-medium border border-blue-200 transition shadow-xs">
+                🚀 Project Updates
+              </button>
+              <button onclick="sendPredefined('What are my current leave balances?')" class="px-3 py-1.5 rounded-full bg-white hover:bg-blue-50 text-[#0066B3] text-xs font-medium border border-blue-200 transition shadow-xs">
+                Check Leave Balance
+              </button>
+              <button onclick="sendPredefined('What is the company policy for Work From Home (WFH)?')" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200 transition shadow-xs">
+                WFH Policy Rules
+              </button>
+              <button onclick="sendPredefined('Review pending regularizations with automated timesheet verification')" class="px-3 py-1.5 rounded-full bg-[#F0652B]/10 hover:bg-[#F0652B]/20 text-[#F0652B] text-xs font-semibold border border-[#F0652B]/30 transition shadow-xs">
+                Auto-Regularization
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Message Input Form inside the card -->
+        <div class="p-3 sm:p-4 bg-slate-50/60 border-t border-slate-100 flex-shrink-0">
+          <form id="chatForm" onsubmit="handleChatSubmit(event)" class="max-w-4xl mx-auto flex items-end space-x-2.5">
+            <div class="flex-1 bg-white border border-slate-200 rounded-xl focus-within:border-[#0066B3] focus-within:ring-2 focus-within:ring-blue-100 transition shadow-xs">
+              <textarea 
+                id="messageInput" 
+                rows="1" 
+                placeholder="Ask an HR question, check leave balance, or review attendance..."
+                class="w-full bg-transparent px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none resize-none max-h-32"
+                onkeydown="handleTextareaKeyDown(event)"
+              ></textarea>
+            </div>
+            <button 
+              type="submit" 
+              id="sendBtn"
+              class="h-10 px-5 rounded-xl bg-[#0066B3] hover:bg-[#005292] text-white font-medium text-xs flex items-center justify-center space-x-1.5 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
+            >
+              <span>Send</span>
+              <i class="fa-solid fa-paper-plane text-[10px]"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Floating Circular Chat Widget (Matching Bottom Right in HRMS Screenshot) -->
+  <div onclick="document.getElementById('messageInput').focus()" class="fixed bottom-6 right-6 w-11 h-11 bg-[#0066B3] hover:bg-[#005292] text-white rounded-full flex items-center justify-center shadow-lg cursor-pointer transition transform hover:scale-105 z-30" title="HR Bot Live Chat">
+    <i class="fa-solid fa-comment-dots text-lg"></i>
+  </div>
+
+  <!-- Token Settings Modal -->
+  <div id="tokenModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-lg bg-blue-100 text-[#0066B3] flex items-center justify-center">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm">Session Token Configuration</h3>
+        </div>
+        <button onclick="toggleTokenModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 mb-3">
+        By default, the assistant uses the active token configured in <code class="bg-slate-100 px-1 py-0.5 rounded text-[#0066B3]">.env</code>. You can optionally paste a custom Bearer token below to test individual employee identities on the fly.
+      </p>
+
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Custom Bearer Token</label>
+        <textarea 
+          id="customTokenInput" 
+          rows="4" 
+          placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          class="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-lg p-2.5 focus:outline-none focus:border-[#0066B3] focus:ring-1 focus:ring-[#0066B3]"
+        ></textarea>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button onclick="clearCustomToken()" class="text-xs text-rose-600 hover:text-rose-700 font-medium">
+          Reset to .env Default
+        </button>
+        <div class="flex space-x-2">
+          <button onclick="toggleTokenModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50">
+            Cancel
+          </button>
+          <button onclick="saveCustomToken()" class="px-4 py-1.5 rounded-lg bg-[#0066B3] text-white text-xs font-medium hover:bg-[#005292] shadow-sm">
+            Save Token
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-Regularization Modal -->
+    <!-- Weekly Report Mail Automation Modal -->
+  <div id="weeklyMailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#0066B3] text-white">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-white shadow-xs">
+            <i class="fa-solid fa-paper-plane text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-white">Weekly Executive Report</h3>
+            <p class="text-xs text-blue-100 font-light">Timesheet Deficit &amp; Project Updates Mail</p>
+          </div>
+        </div>
+        <button onclick="closeMailModal()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white transition cursor-pointer">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-4 text-xs text-slate-700">
+        <div class="bg-blue-50/60 border border-blue-200/80 rounded-xl p-3 text-slate-700 leading-relaxed">
+          <div class="font-semibold text-[#0066B3] mb-1 flex items-center space-x-1.5">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Executive Report Scope:</span>
+          </div>
+          <ul class="list-disc list-inside space-y-1 text-slate-600 text-[11px]">
+            <li><strong>Timesheet Deficit Report:</strong> 40-hour weekly target analysis for all employees with approved leave offsets.</li>
+            <li><strong>Project Updates:</strong> Exactly 4–5 key changes &amp; operational updates for each active project (zero task clutter).</li>
+          </ul>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Recipient Email Address:</label>
+          <div class="relative">
+            <i class="fa-solid fa-envelope absolute left-3 top-2.5 text-slate-400"></i>
+            <input
+              id="reportRecipientInput"
+              type="email"
+              placeholder="e.g. personal_mail@gmail.com"
+              class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#0066B3] focus:border-[#0066B3] outline-none"
+            />
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Enter your personal or designated email address to receive the executive briefing.</p>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Reporting Period:</label>
+          <select id="reportWeekSelect" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-[#0066B3] outline-none bg-white">
+            <option value="previous week" selected>Previous Week (Completed Cycle)</option>
+            <option value="this week">Current Week (In-Progress)</option>
+          </select>
+        </div>
+
+        <div id="mailStatusAlert" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <button
+          onclick="previewReportInNewTab()"
+          type="button"
+          class="flex items-center space-x-1.5 px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium transition cursor-pointer"
+        >
+          <i class="fa-solid fa-eye text-slate-500"></i>
+          <span>Preview HTML Report</span>
+        </button>
+
+        <div class="flex items-center space-x-2">
+          <button
+            onclick="closeMailModal()"
+            type="button"
+            class="px-3.5 py-2 text-xs font-medium text-slate-500 hover:text-slate-700 transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            id="sendMailBtn"
+            onclick="dispatchWeeklyReportMail()"
+            type="button"
+            class="flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-[#0066B3] hover:bg-[#005292] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+          >
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Send Email Now</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div id="autoRegModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#0066B3] text-white flex-shrink-0">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-white shadow-xs">
+            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h3 class="font-bold text-base text-white">Automated Regularization Agent</h3>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F0652B] text-white">Zero Supervision Engine</span>
+            </div>
+            <p class="text-xs text-blue-100">Cross-referencing biometric punch gaps against MyIntervals project timesheets</p>
+          </div>
+        </div>
+        <button onclick="closeAutoRegularizationModal()" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Metric Stats Bar -->
+      <div class="grid grid-cols-3 divide-x divide-slate-100 bg-slate-50 border-b border-slate-200 text-center flex-shrink-0">
+        <div class="p-3">
+          <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Total Pending</span>
+          <span id="statTotalPending" class="text-lg font-bold text-slate-800">--</span>
+        </div>
+        <div class="p-3 bg-emerald-50/50">
+          <span class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider block">Zero Supervision Needed</span>
+          <span id="statUnsupervised" class="text-lg font-bold text-emerald-700">--</span>
+        </div>
+        <div class="p-3 bg-coral-50/50">
+          <span class="text-[11px] font-semibold text-coral-700 uppercase tracking-wider block">Supervision Required</span>
+          <span id="statSupervised" class="text-lg font-bold text-coral-700">--</span>
+        </div>
+      </div>
+
+      <!-- Action & Filter Bar -->
+      <div class="px-6 py-2.5 bg-white border-b border-slate-100 flex items-center justify-between flex-shrink-0 flex-wrap gap-2">
+        <div class="flex items-center space-x-2">
+          <span class="text-xs text-slate-500 font-medium">Filter:</span>
+          <button onclick="filterRegularizationList('all')" id="filterBtnAll" class="px-2.5 py-1 text-xs rounded-lg font-medium bg-hrms-50 text-hrms-700 border border-hrms-200">All</button>
+          <button onclick="filterRegularizationList('unsupervised')" id="filterBtnUnsup" class="px-2.5 py-1 text-xs rounded-lg font-medium bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200">Auto-Approvable</button>
+          <button onclick="filterRegularizationList('supervised')" id="filterBtnSup" class="px-2.5 py-1 text-xs rounded-lg font-medium bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200">Needs Review</button>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="fetchRegularizationAudit()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-slate-900 text-xs font-medium hover:bg-slate-50 transition flex items-center space-x-1">
+            <i class="fa-solid fa-rotate text-[11px]"></i>
+            <span>Refresh</span>
+          </button>
+          <button id="batchApproveBtn" onclick="executeAutoApproveBatch()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition flex items-center space-x-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Auto-Approve All Unsupervised</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Regularization Items List -->
+      <div id="regularizationListContainer" class="flex-1 overflow-y-auto p-6 space-y-3 custom-scrollbar bg-slate-50">
+        <div class="text-center py-12 text-slate-400">
+          <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-hrms-500"></i>
+          <p class="text-xs">Auditing pending regularizations against MyIntervals timesheets...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configuration
+    const API_BASE = "http://localhost:8000";
+    let conversationHistory = [];
+    let customAuthToken = localStorage.getItem("hr_auth_token") || "";
+
+    // Initialize UI
+    window.addEventListener("DOMContentLoaded", () => {
+      if (customAuthToken) {
+        document.getElementById("customTokenInput").value = customAuthToken;
+        document.getElementById("tokenBtnLabel").textContent = "Token: Custom";
+      }
+      autoGrowTextarea(document.getElementById("messageInput"));
+    });
+
+    function toggleTokenModal() {
+      const modal = document.getElementById("tokenModal");
+      modal.classList.toggle("hidden");
+    }
+
+    function saveCustomToken() {
+      const val = document.getElementById("customTokenInput").value.trim();
+      customAuthToken = val;
+      if (val) {
+        localStorage.setItem("hr_auth_token", val);
+        document.getElementById("tokenBtnLabel").textContent = "Token: Custom";
+      } else {
+        localStorage.removeItem("hr_auth_token");
+        document.getElementById("tokenBtnLabel").textContent = "Token Config";
+      }
+      toggleTokenModal();
+    }
+
+    function clearCustomToken() {
+      customAuthToken = "";
+      localStorage.removeItem("hr_auth_token");
+      document.getElementById("customTokenInput").value = "";
+      document.getElementById("tokenBtnLabel").textContent = "Token Config";
+      toggleTokenModal();
+    }
+
+    function clearChat() {
+      conversationHistory = [];
+      const container = document.getElementById("chatMessages");
+      container.innerHTML = `
+        <div id="welcomeCard" class="max-w-2xl mx-auto bg-slate-50/70 rounded-2xl p-6 border border-slate-200/80 text-center my-auto">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-[#0066B3] text-white flex items-center justify-center text-2xl mb-4 shadow-md shadow-blue-200">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-1">HR Workplace Assistant</h2>
+          <p class="text-xs text-slate-500 mb-4 max-w-md mx-auto">
+            Query live leave balances, attendance regularizations, payroll guidelines, and biometric timesheets.
+          </p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="sendPredefined('What are my current leave balances?')" class="px-3 py-1.5 rounded-full bg-white hover:bg-blue-50 text-[#0066B3] text-xs font-medium border border-blue-200 transition shadow-xs">
+              Check Leave Balance
+            </button>
+            <button onclick="sendPredefined('What is the policy for Work From Home (WFH)?')" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200 transition shadow-xs">
+              WFH Policy Rules
+            </button>
+            <button onclick="sendPredefined('Show my employee profile and reporting manager')" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200 transition shadow-xs">
+              My Profile
+            </button>
+            <button onclick="sendPredefined('Review pending regularizations with automated timesheet verification')" class="px-3 py-1.5 rounded-full bg-[#F0652B]/10 hover:bg-[#F0652B]/20 text-[#F0652B] text-xs font-semibold border border-[#F0652B]/30 transition shadow-xs">
+              Auto-Regularization
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function autoGrowTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = (el.scrollHeight) + 'px';
+    }
+
+    function handleTextareaKeyDown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        document.getElementById('chatForm').dispatchEvent(new Event('submit'));
+      }
+    }
+
+    function sendPredefined(text) {
+      document.getElementById("messageInput").value = text;
+      document.getElementById('chatForm').dispatchEvent(new Event('submit'));
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("messageInput");
+      const message = input.value.trim();
+      if (!message) return;
+
+      // Remove welcome card if present
+      const welcome = document.getElementById("welcomeCard");
+      if (welcome) welcome.remove();
+
+      // Append User Bubble
+      appendMessage("user", message);
+      input.value = "";
+      input.style.height = "auto";
+      document.getElementById("sendBtn").disabled = true;
+
+      // Append Loading Indicator
+      const loadingId = appendLoadingBubble();
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (customAuthToken) {
+          headers["Authorization"] = "Bearer " + customAuthToken;
+        }
+
+        const payload = {
+          message: message,
+          conversation_history: conversationHistory
+        };
+
+        const res = await fetch(`${API_BASE}/chat/`, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(payload)
+        });
+
+        removeBubble(loadingId);
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          const errMsg = errData.detail || `Server returned error HTTP ${res.status}`;
+          appendMessage("assistant", `⚠️ **Error:** ${errMsg}`, [], 0);
+          return;
+        }
+
+        const data = await res.json();
+        appendMessage("assistant", data.answer, data.tool_calls_made || [], data.elapsed_seconds || 0);
+
+        // Update history
+        conversationHistory.push({ role: "user", content: message });
+        conversationHistory.push({ role: "assistant", content: data.answer });
+
+      } catch (err) {
+        removeBubble(loadingId);
+        appendMessage("assistant", `⚠️ **Connection Error:** Could not connect to API server at \`${API_BASE}\`. Please ensure the backend is running (\`uvicorn main:app --reload\`).`, [], 0);
+      } finally {
+        document.getElementById("sendBtn").disabled = false;
+        document.getElementById("messageInput").focus();
+      }
+    }
+
+    
+    function makeListsCollapsible(container) {
+      if (!container) return;
+
+      // 1. Process all ordered (<ol>) and unordered (<ul>) lists
+      const lists = container.querySelectorAll("ol, ul");
+      lists.forEach(list => {
+        // Prevent re-processing already modified lists or nested wrappers
+        if (list.classList.contains("collapsible-hidden-items") || list.dataset.collapsibleProcessed) {
+          return;
+        }
+        list.dataset.collapsibleProcessed = "true";
+
+        // Only consider direct li children of this list (prevent nested collisions)
+        const items = Array.from(list.children).filter(el => el.tagName && el.tagName.toLowerCase() === "li");
+        const cutoff = 10;
+        if (items.length > cutoff) {
+          const hiddenItems = items.slice(cutoff);
+          const hiddenCount = hiddenItems.length;
+
+          // Create wrapper container for items 11+
+          const tag = list.tagName.toLowerCase();
+          const wrapper = document.createElement(tag);
+          if (tag === "ol") {
+            wrapper.start = cutoff + 1;
+            wrapper.style.listStyleType = "decimal";
+          } else {
+            wrapper.style.listStyleType = "disc";
+          }
+          wrapper.className = (list.className ? list.className + " " : "") + "collapsible-hidden-items space-y-2 mt-2";
+          wrapper.style.display = "none";
+          wrapper.dataset.collapsibleProcessed = "true";
+
+          hiddenItems.forEach(item => {
+            wrapper.appendChild(item);
+          });
+
+          // Create YouTube-style toggle button
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "youtube-view-more-btn mt-3 mb-2 px-3 py-1.5 bg-blue-50/80 hover:bg-blue-100/90 text-[#0066B3] hover:text-[#005292] border border-blue-200/90 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer select-none shadow-2xs";
+          btn.innerHTML = `
+            <span class="toggle-icon text-[10px]">▶</span>
+            <span class="toggle-label font-medium">...more (View ${hiddenCount} more)</span>
+          `;
+
+          let isExpanded = false;
+          btn.onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            isExpanded = !isExpanded;
+            if (isExpanded) {
+              wrapper.style.display = "";
+              btn.querySelector(".toggle-icon").textContent = "▼";
+              btn.querySelector(".toggle-label").textContent = "Show less";
+              btn.classList.add("bg-slate-100", "text-slate-700", "border-slate-300");
+              btn.classList.remove("bg-blue-50/80", "text-[#0066B3]", "border-blue-200/90");
+            } else {
+              wrapper.style.display = "none";
+              btn.querySelector(".toggle-icon").textContent = "▶";
+              btn.querySelector(".toggle-label").textContent = `...more (View ${hiddenCount} more)`;
+              btn.classList.remove("bg-slate-100", "text-slate-700", "border-slate-300");
+              btn.classList.add("bg-blue-50/80", "text-[#0066B3]", "border-blue-200/90");
+            }
+          };
+
+          // Place wrapper and button right after the list
+          list.parentNode.insertBefore(wrapper, list.nextSibling);
+          wrapper.parentNode.insertBefore(btn, wrapper.nextSibling);
+        }
+      });
+
+      // 2. Process native <details> elements to make sure they are styled and work reliably
+      const detailsList = container.querySelectorAll("details");
+      detailsList.forEach(det => {
+        det.classList.add("my-2.5", "border", "border-blue-200/80", "rounded-xl", "p-3", "bg-blue-50/30");
+        const summary = det.querySelector("summary");
+        if (summary) {
+          summary.classList.add("cursor-pointer", "text-xs", "font-semibold", "text-[#0066B3]", "hover:text-[#005292]", "flex", "items-center", "space-x-1.5");
+        }
+        if (!summary.dataset.clickAttached) {
+          summary.dataset.clickAttached = "true";
+          summary.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            det.open = !det.open;
+            const icon = det.querySelector(".toggle-icon");
+            const label = det.querySelector(".toggle-label");
+            if (det.open) {
+              if (icon) icon.textContent = "▼";
+              if (label) {
+                det.dataset.origText = det.dataset.origText || label.textContent;
+                label.textContent = "Show less";
+              }
+            } else {
+              if (icon) icon.textContent = "▶";
+              if (label && det.dataset.origText) {
+                label.textContent = det.dataset.origText;
+              }
+            }
+          });
+        }
+      });
+    }
+
+    function appendMessage(role, text, toolCalls = [], elapsed = 0) {
+      const container = document.getElementById("chatMessages");
+      const bubble = document.createElement("div");
+
+      if (role === "user") {
+        bubble.className = "flex justify-end";
+        bubble.innerHTML = `
+          <div class="max-w-xl bg-[#0066B3] text-white rounded-2xl rounded-br-xs px-4 py-3 shadow-xs text-xs leading-relaxed">
+            <p class="whitespace-pre-wrap">${escapeHtml(text)}</p>
+          </div>
+        `;
+      } else {
+        bubble.className = "flex items-start space-x-3 max-w-3xl";
+
+        const parsedMarkdown = DOMPurify.sanitize(marked.parse(text), {
+          ADD_TAGS: ['button', 'i', 'span', 'details', 'summary', 'div', 'a'],
+          ADD_ATTR: ['onclick', 'class', 'style', 'id', 'title', 'open', 'href', 'target', 'rel']
+        });
+
+        bubble.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-[#0066B3] text-white flex items-center justify-center text-xs flex-shrink-0 shadow-xs mt-0.5">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="flex-1 bg-slate-50/70 border border-slate-200/90 rounded-2xl rounded-tl-xs p-4 shadow-xs text-xs text-slate-800">
+            <div class="prose max-w-none text-slate-700 leading-relaxed text-xs">
+              ${parsedMarkdown}
+            </div>
+            ${elapsed > 0 ? `
+              <div class="mt-3 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                <span><i class="fa-solid fa-bolt text-[#F0652B] mr-1"></i>Response Time</span>
+                <span>${elapsed}s</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      makeListsCollapsible(bubble);
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendLoadingBubble() {
+      const container = document.getElementById("chatMessages");
+      const id = "loading-" + Date.now();
+      const bubble = document.createElement("div");
+      bubble.id = id;
+      bubble.className = "flex items-start space-x-3 max-w-xl";
+      bubble.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-[#0066B3] text-white flex items-center justify-center text-xs flex-shrink-0 shadow-xs mt-0.5 animate-pulse">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl rounded-tl-xs px-4 py-3 shadow-xs text-xs text-slate-500 flex items-center space-x-2">
+          <div class="flex space-x-1">
+            <span class="w-2 h-2 bg-[#0066B3] rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+            <span class="w-2 h-2 bg-[#0066B3] rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+            <span class="w-2 h-2 bg-[#0066B3] rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+          </div>
+          <span class="text-slate-400 ml-1">Analyzing HR portal data...</span>
+        </div>
+      `;
+      makeListsCollapsible(bubble);
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+      return id;
+    }
+
+    function removeBubble(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+
+    function escapeHtml(string) {
+      const entityMap = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      };
+      return String(string).replace(/[&<>"']/g, s => entityMap[s]);
+    }
+
+    // ==========================================
+    // Auto-Regularization Agent UI Handlers
+    // ==========================================
+    let currentAuditData = null;
+    let currentFilter = 'all';
+
+    function openAutoRegularizationModal() {
+      const modal = document.getElementById("autoRegModal");
+      modal.classList.remove("hidden");
+      fetchRegularizationAudit();
+    }
+
+    function closeAutoRegularizationModal() {
+      const modal = document.getElementById("autoRegModal");
+      modal.classList.add("hidden");
+    }
+
+    async function fetchRegularizationAudit() {
+      const container = document.getElementById("regularizationListContainer");
+      container.innerHTML = `
+        <div class="text-center py-12 text-slate-400">
+          <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-indigo-500"></i>
+          <p class="text-xs">Cross-referencing pending regularizations against MyIntervals timesheets...</p>
+        </div>
+      `;
+
+      try {
+        const headers = {};
+        if (customAuthToken) {
+          headers["Authorization"] = "Bearer " + customAuthToken;
+        }
+
+        const res = await fetch(`${API_BASE}/regularization/agent/audit`, { headers });
+        if (!res.ok) {
+          throw new Error(`Failed to load audit (HTTP ${res.status})`);
+        }
+
+        const data = await res.json();
+        currentAuditData = data;
+
+        // Update stats
+        document.getElementById("statTotalPending").textContent = data.total_pending ?? 0;
+        document.getElementById("statUnsupervised").textContent = data.unsupervised_count ?? 0;
+        document.getElementById("statSupervised").textContent = data.supervised_count ?? 0;
+
+        const badge = document.getElementById("autoRegCountBadge");
+        if (badge) {
+          badge.textContent = `${data.unsupervised_count || 0}/${data.total_pending || 0}`;
+        }
+
+        const batchBtn = document.getElementById("batchApproveBtn");
+        if (batchBtn) {
+          batchBtn.disabled = !data.unsupervised_count;
+        }
+
+        renderRegularizationList();
+
+      } catch (err) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-4">
+            <i class="fa-solid fa-circle-exclamation text-xl mb-1"></i>
+            <p class="text-xs font-semibold">Error Loading Regularization Audit</p>
+            <p class="text-[11px] text-rose-500 mt-1">${escapeHtml(err.message)}</p>
+            <button onclick="fetchRegularizationAudit()" class="mt-3 px-3 py-1 bg-rose-600 text-white rounded text-xs font-medium">Retry</button>
+          </div>
+        `;
+      }
+    }
+
+    function filterRegularizationList(type) {
+      currentFilter = type;
+      ['all', 'unsup', 'sup'].forEach(t => {
+        const btn = document.getElementById(`filterBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (btn) {
+          btn.className = "px-2.5 py-1 text-xs rounded-lg font-medium bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200";
+        }
+      });
+      const activeBtnId = type === 'all' ? 'filterBtnAll' : (type === 'unsupervised' ? 'filterBtnUnsup' : 'filterBtnSup');
+      const activeBtn = document.getElementById(activeBtnId);
+      if (activeBtn) {
+        activeBtn.className = "px-2.5 py-1 text-xs rounded-lg font-medium bg-hrms-50 text-hrms-700 border border-hrms-200";
+      }
+      renderRegularizationList();
+    }
+
+    function renderRegularizationList() {
+      const container = document.getElementById("regularizationListContainer");
+      if (!currentAuditData || !currentAuditData.items || currentAuditData.items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-slate-500 bg-white border border-slate-200 rounded-xl p-6">
+            <i class="fa-solid fa-circle-check text-3xl text-emerald-500 mb-2"></i>
+            <h4 class="font-bold text-sm text-slate-800">Regularization Queue Clear</h4>
+            <p class="text-xs text-slate-500 mt-1">Zero pending attendance regularizations require action at this time.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let items = currentAuditData.items;
+      if (currentFilter === 'unsupervised') {
+        items = items.filter(it => !it.supervision_needed);
+      } else if (currentFilter === 'supervised') {
+        items = items.filter(it => it.supervision_needed);
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400 bg-white border border-slate-200 rounded-xl">
+            <p class="text-xs">No regularizations matching this filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (items.length > 10) {
+        let first10Html = "";
+        let remHtml = "";
+        items.forEach((it, idx) => {
+          const rid = it.regularization_id;
+          const name = escapeHtml(it.employee_name || "Employee");
+          const code = escapeHtml(it.employee_code || "");
+          const dept = escapeHtml(it.department || "");
+          const date = escapeHtml(it.attendance_date || "");
+          const rtype = escapeHtml(it.regularization_type || "Regularization");
+          const reason = escapeHtml(it.remarks || "No reason given");
+          const isUnsupervised = !it.supervision_needed;
+          const timingMatch = escapeHtml(it.timing_match || "");
+          const tasks = escapeHtml(it.matched_tasks && it.matched_tasks.length ? it.matched_tasks.join(", ") : "None");
+          const evalReason = escapeHtml(it.evaluation_reason || "");
+
+          const badgeHtml = isUnsupervised 
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1 text-[9px]"></i>Zero Supervision Needed</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-coral-100 text-coral-800 border border-coral-200"><i class="fa-solid fa-triangle-exclamation mr-1 text-[9px]"></i>Supervision Required</span>';
+
+          const card = `
+            <div id="modal-card-${rid}" class="bg-white border ${isUnsupervised ? 'border-emerald-200 shadow-sm' : 'border-slate-200'} rounded-xl p-4 transition hover:shadow-md mb-3">
+              <div class="flex items-start justify-between flex-wrap gap-2 mb-2">
+                <div class="flex items-center space-x-2">
+                  <div class="w-7 h-7 rounded-lg ${isUnsupervised ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'} flex items-center justify-center text-xs font-bold font-mono">
+                    ${idx + 1}
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-xs text-slate-900">${name} <span class="font-mono text-slate-400 font-normal">(${code})</span></h4>
+                    <p class="text-[11px] text-slate-500">${dept} • Date: <strong class="text-slate-700">${date}</strong> • Type: <span class="text-hrms-600 font-medium">${rtype}</span></p>
+                  </div>
+                </div>
+                <div>
+                  ${badgeHtml}
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 my-2 space-y-1 text-xs">
+                <p><strong class="text-slate-600">Employee Reason:</strong> <span class="text-slate-800 italic">"${reason}"</span></p>
+                <p><strong class="text-slate-600">MyIntervals Timesheets:</strong> <span class="text-slate-800">${timingMatch}</span> (Deliverables: <span class="text-slate-600">${tasks}</span>)</p>
+                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-briefcase text-hrms-500 mr-1"></i><strong>Agent Audit:</strong> ${evalReason}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100" id="modal-actions-${rid}">
+                <span class="text-[11px] font-mono text-slate-400">Request #${rid}</span>
+                <div class="flex items-center space-x-2">
+                  <button onclick="submitRegularizationDecision(${rid}, false)" class="px-3 py-1 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 rounded-lg text-xs font-medium transition flex items-center space-x-1">
+                    <i class="fa-solid fa-xmark text-rose-500"></i>
+                    <span>Reject</span>
+                  </button>
+                  <button onclick="submitRegularizationDecision(${rid}, true)" class="px-3.5 py-1 ${isUnsupervised ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-hrms-500 hover:bg-hrms-600 text-white'} rounded-lg text-xs font-semibold shadow-sm transition flex items-center space-x-1">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Approve</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          if (idx < 10) {
+            first10Html += card;
+          } else {
+            remHtml += card;
+          }
+        });
+
+        const remCount = items.length - 10;
+        container.innerHTML = `
+          ${first10Html}
+          <div id="modal-hidden-cards" style="display: none;">
+            ${remHtml}
+          </div>
+          <div class="pt-2 pb-4 text-center">
+            <button id="modal-view-more-btn" type="button" class="px-4 py-2 bg-blue-50/90 hover:bg-blue-100 text-[#0066B3] border border-blue-200 rounded-xl text-xs font-semibold inline-flex items-center space-x-1.5 transition cursor-pointer shadow-2xs">
+              <span id="modal-toggle-icon" class="text-[10px]">▶</span>
+              <span id="modal-toggle-label">...more (View ${remCount} more requests)</span>
+            </button>
+          </div>
+        `;
+
+        const btn = document.getElementById("modal-view-more-btn");
+        const hiddenDiv = document.getElementById("modal-hidden-cards");
+        let isExp = false;
+        btn.onclick = function(e) {
+          e.preventDefault();
+          isExp = !isExp;
+          if (isExp) {
+            hiddenDiv.style.display = "";
+            document.getElementById("modal-toggle-icon").textContent = "▼";
+            document.getElementById("modal-toggle-label").textContent = "Show less";
+            btn.classList.add("bg-slate-100", "text-slate-700", "border-slate-300");
+            btn.classList.remove("bg-blue-50/90", "text-[#0066B3]", "border-blue-200");
+          } else {
+            hiddenDiv.style.display = "none";
+            document.getElementById("modal-toggle-icon").textContent = "▶";
+            document.getElementById("modal-toggle-label").textContent = `...more (View ${remCount} more requests)`;
+            btn.classList.remove("bg-slate-100", "text-slate-700", "border-slate-300");
+            btn.classList.add("bg-blue-50/90", "text-[#0066B3]", "border-blue-200");
+          }
+        };
+      } else {
+        let html = "";
+        items.forEach((it, idx) => {
+          const rid = it.regularization_id;
+          const name = escapeHtml(it.employee_name || "Employee");
+          const code = escapeHtml(it.employee_code || "");
+          const dept = escapeHtml(it.department || "");
+          const date = escapeHtml(it.attendance_date || "");
+          const rtype = escapeHtml(it.regularization_type || "Regularization");
+          const reason = escapeHtml(it.remarks || "No reason given");
+          const isUnsupervised = !it.supervision_needed;
+          const timingMatch = escapeHtml(it.timing_match || "");
+          const tasks = escapeHtml(it.matched_tasks && it.matched_tasks.length ? it.matched_tasks.join(", ") : "None");
+          const evalReason = escapeHtml(it.evaluation_reason || "");
+
+          const badgeHtml = isUnsupervised 
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1 text-[9px]"></i>Zero Supervision Needed</span>'
+            : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-coral-100 text-coral-800 border border-coral-200"><i class="fa-solid fa-triangle-exclamation mr-1 text-[9px]"></i>Supervision Required</span>';
+
+          html += `
+            <div id="modal-card-${rid}" class="bg-white border ${isUnsupervised ? 'border-emerald-200 shadow-sm' : 'border-slate-200'} rounded-xl p-4 transition hover:shadow-md mb-3">
+              <div class="flex items-start justify-between flex-wrap gap-2 mb-2">
+                <div class="flex items-center space-x-2">
+                  <div class="w-7 h-7 rounded-lg ${isUnsupervised ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'} flex items-center justify-center text-xs font-bold font-mono">
+                    ${idx + 1}
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-xs text-slate-900">${name} <span class="font-mono text-slate-400 font-normal">(${code})</span></h4>
+                    <p class="text-[11px] text-slate-500">${dept} • Date: <strong class="text-slate-700">${date}</strong> • Type: <span class="text-hrms-600 font-medium">${rtype}</span></p>
+                  </div>
+                </div>
+                <div>
+                  ${badgeHtml}
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 my-2 space-y-1 text-xs">
+                <p><strong class="text-slate-600">Employee Reason:</strong> <span class="text-slate-800 italic">"${reason}"</span></p>
+                <p><strong class="text-slate-600">MyIntervals Timesheets:</strong> <span class="text-slate-800">${timingMatch}</span> (Deliverables: <span class="text-slate-600">${tasks}</span>)</p>
+                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-briefcase text-hrms-500 mr-1"></i><strong>Agent Audit:</strong> ${evalReason}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100" id="modal-actions-${rid}">
+                <span class="text-[11px] font-mono text-slate-400">Request #${rid}</span>
+                <div class="flex items-center space-x-2">
+                  <button onclick="submitRegularizationDecision(${rid}, false)" class="px-3 py-1 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 rounded-lg text-xs font-medium transition flex items-center space-x-1">
+                    <i class="fa-solid fa-xmark text-rose-500"></i>
+                    <span>Reject</span>
+                  </button>
+                  <button onclick="submitRegularizationDecision(${rid}, true)" class="px-3.5 py-1 ${isUnsupervised ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-hrms-500 hover:bg-hrms-600 text-white'} rounded-lg text-xs font-semibold shadow-sm transition flex items-center space-x-1">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Approve</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      }
+    }
+
+    async function submitRegularizationDecision(regId, approve) {
+      const actionName = approve ? "Approve" : "Reject";
+      
+      const modalActions = document.getElementById(`modal-actions-${regId}`);
+      const chatActions = document.getElementById(`reg-actions-${regId}`);
+      
+      if (modalActions) {
+        modalActions.innerHTML = `<span class="text-xs text-slate-500 font-mono"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Processing ${actionName}...</span>`;
+      }
+      if (chatActions) {
+        chatActions.innerHTML = `<span class="text-xs text-slate-500 font-mono"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Processing ${actionName}...</span>`;
+      }
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (customAuthToken) {
+          headers["Authorization"] = "Bearer " + customAuthToken;
+        }
+
+        const res = await fetch(`${API_BASE}/regularization/agent/action`, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify({
+            regularization_id: regId,
+            approve: approve,
+            comments: `${actionName}d via Regularization Agent`
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || "Action failed");
+        }
+
+        const result = await res.json();
+        const badgeColor = approve ? "text-emerald-700 bg-emerald-50 border-emerald-200" : "text-rose-700 bg-rose-50 border-rose-200";
+        const badgeIcon = approve ? "fa-check" : "fa-xmark";
+        const statusHtml = `<span class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-md text-xs font-semibold border ${badgeColor}"><i class="fa-solid ${badgeIcon} mr-1"></i>${actionName}d Successfully</span>`;
+
+        if (modalActions) {
+          modalActions.innerHTML = statusHtml;
+        }
+        if (chatActions) {
+          chatActions.innerHTML = statusHtml;
+        }
+
+        // Refresh stats
+        if (currentAuditData) {
+          currentAuditData.items = currentAuditData.items.filter(it => it.regularization_id !== regId);
+          currentAuditData.total_pending = Math.max(0, (currentAuditData.total_pending || 1) - 1);
+          if (approve) {
+            currentAuditData.unsupervised_count = Math.max(0, (currentAuditData.unsupervised_count || 1) - 1);
+          }
+          document.getElementById("statTotalPending").textContent = currentAuditData.total_pending;
+          document.getElementById("statUnsupervised").textContent = currentAuditData.unsupervised_count;
+        }
+
+      } catch (err) {
+        const errHtml = `<span class="text-xs text-rose-600 font-medium">⚠️ Error: ${escapeHtml(err.message)}</span>`;
+        if (modalActions) modalActions.innerHTML = errHtml;
+        if (chatActions) chatActions.innerHTML = errHtml;
+      }
+    }
+
+    async function executeAutoApproveBatch() {
+      const btn = document.getElementById("batchApproveBtn");
+      if (btn) btn.disabled = true;
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (customAuthToken) {
+          headers["Authorization"] = "Bearer " + customAuthToken;
+        }
+
+        const res = await fetch(`${API_BASE}/regularization/agent/auto-approve`, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify({ comments: "Auto-approved by Regularization Agent: Verified 8.0h+ in MyIntervals." })
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || "Auto-approval batch failed");
+        }
+
+        const result = await res.json();
+        alert(result.message || "Auto-approval execution complete!");
+        fetchRegularizationAudit();
+
+      } catch (err) {
+        alert("Auto-approval error: " + err.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // --- Weekly Report Mail Modal & Automation Handlers ---
+    function openMailModal() {
+      const modal = document.getElementById("weeklyMailModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        const recipientInput = document.getElementById("reportRecipientInput");
+        if (recipientInput && !recipientInput.value) {
+          recipientInput.value = "ragulakash1794@gmail.com";
+        }
+        const alertBox = document.getElementById("mailStatusAlert");
+        if (alertBox) alertBox.classList.add("hidden");
+      }
+    }
+
+    function closeMailModal() {
+      const modal = document.getElementById("weeklyMailModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function previewReportInNewTab() {
+      const weekVal = document.getElementById("reportWeekSelect")?.value || "previous week";
+      window.open(`/api/mail/preview-weekly-report?week_input=${encodeURIComponent(weekVal)}`, "_blank");
+    }
+
+    async function dispatchWeeklyReportMail() {
+      const recipient = document.getElementById("reportRecipientInput")?.value.trim();
+      const weekVal = document.getElementById("reportWeekSelect")?.value || "previous week";
+      const sendBtn = document.getElementById("sendMailBtn");
+      const alertBox = document.getElementById("mailStatusAlert");
+
+      if (!recipient || !recipient.includes("@")) {
+        if (alertBox) {
+          alertBox.className = "p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 block";
+          alertBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Please enter a valid recipient email address.';
+        }
+        return;
+      }
+
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i><span>Generating & Sending PDFs...</span>';
+      }
+
+      if (alertBox) {
+        alertBox.className = "p-3 rounded-xl text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 block";
+        alertBox.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i>Compiling live timesheet deficits & project deliverables into 2 PDF reports...';
+      }
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (customAuthToken) {
+          headers["Authorization"] = "Bearer " + customAuthToken;
+        }
+
+        const res = await fetch("/api/mail/send-weekly-report", {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify({
+            recipient_email: recipient,
+            week_input: weekVal
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          if (alertBox) {
+            alertBox.className = "p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 block";
+            alertBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i><strong>Dispatched!</strong> Weekly Executive Report with 2 PDF attachments sent to <b>${escapeHtml(recipient)}</b>.`;
+          }
+        } else {
+          throw new Error(data.error || "Failed to dispatch email");
+        }
+      } catch (err) {
+        if (alertBox) {
+          alertBox.className = "p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 block";
+          alertBox.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i><strong>Error:</strong> ${escapeHtml(err.message)}`;
+        }
+      } finally {
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1.5"></i><span>Send Email Now</span>';
+        }
+      }
+    }
+
+    // Attach to window so dynamically injected chat bubbles can call them
+    window.openMailModal = openMailModal;
+    window.closeMailModal = closeMailModal;
+    window.previewReportInNewTab = previewReportInNewTab;
+    window.dispatchWeeklyReportMail = dispatchWeeklyReportMail;
+    window.submitRegularizationDecision = submitRegularizationDecision;
+    window.executeAutoApproveBatch = executeAutoApproveBatch;
+    window.openAutoRegularizationModal = openAutoRegularizationModal;
+    window.closeAutoRegularizationModal = closeAutoRegularizationModal;
+    window.filterRegularizationList = filterRegularizationList;
+    window.fetchRegularizationAudit = fetchRegularizationAudit;
+  </script>
+</body>
+</html>
+

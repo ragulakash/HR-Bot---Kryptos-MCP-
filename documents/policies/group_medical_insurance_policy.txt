@@ -1,0 +1,53 @@
+KRYPTOS GROUP MEDICAL & PERSONAL ACCIDENT INSURANCE POLICY
+
+Document ID: KRYPTOS-POL-INS-2026
+Version: 2.0
+Category: Employee Benefits & Healthcare Governance
+Status: Official Active Policy
+Organization: Kryptos Technologies
+
+1. PURPOSE & SCOPE
+Kryptos Technologies provides comprehensive healthcare and financial protection for employees and their families through our Group Mediclaim Policy (GMC) and Group Personal Accident Policy (GPA). Coverage commences from Day 1 of joining.
+
+2. GROUP MEDICLAIM INSURANCE (GMC) DETAILS
+- Sum Insured: ₹3,00,000 (Standard) to ₹5,00,000 (Senior/Lead Grade) Family Floater cover per policy year.
+- Covered Dependents (1+3 / 1+5):
+  * Employee (Self)
+  * Lawfully wedded Spouse
+  * Up to two (2) dependent children (up to age 25 for unmarried/unemployed children)
+  * Optional parental coverage available during annual enrollment window with subsidized co-pay.
+- Cashless Hospitalization:
+  * Available across 10,000+ networked hospitals nationwide via Third Party Administrator (TPA) card.
+  * Pre-authorization required 48 hours in advance for planned admissions, and within 24 hours for emergency admissions.
+- Room Rent Capping:
+  * 1% of Sum Insured per day for Normal Room (₹3,000 - ₹5,000/day).
+  * 2% of Sum Insured per day for ICU charges (₹6,000 - ₹10,000/day).
+- Maternity Coverage:
+  * Normal Delivery: Covered up to ₹50,000.
+  * Caesarean (C-Section) Delivery: Covered up to ₹75,000.
+  * 9-month waiting period waived for all enrolled full-time employees.
+- Pre and Post Hospitalization:
+  * Pre-hospitalization medical expenses covered up to 30 days prior to admission.
+  * Post-hospitalization medical expenses covered up to 60 days following formal discharge.
+- Daycare Procedures:
+  * 140+ daycare treatments requiring less than 24 hours hospitalization (dialysis, cataract, chemotherapy, minor surgeries) fully covered.
+
+3. REIMBURSEMENT CLAIM PROCEDURE (NON-NETWORK HOSPITALS)
+- Notice of Claim: Intimate HR Ops / TPA within 48 hours of emergency admission.
+- Submission Window: All original discharge summaries, itemized hospital bills, pharmacy receipts, prescriptions, and payment receipts must be submitted within 30 calendar days of discharge.
+- Settlement Turnaround Time (TAT): 15 working days following document verification.
+
+4. HOW TO DOWNLOAD INSURANCE E-CARD
+- Access the TPA Web/Mobile Portal via the Kryptos HRMS Employee Self-Service (ESS) Benefits tab.
+- Enter your Employee ID (`empcode`) and date of birth to generate instant digital e-cards for all enrolled family members.
+
+5. GROUP PERSONAL ACCIDENT (GPA) POLICY
+- Accidental Death & Permanent Total Disablement (PTD): 3x annual CTC or minimum ₹15,00,000.
+- Permanent Partial Disablement (PPD): Graded payout percentage as per medical board certificate.
+- Weekly Temporary Disablement Benefit: Weekly allowance during medically mandated bed rest resulting from workplace/transit accidents.
+
+6. INSURANCE SPOC & HELPDESK
+- Insurance TPA Helpdesk: insurance@kryptosinfosys.com
+- Emergency Toll-Free Number: 1800-102-4477 (24/7 Cashless Escalations)
+- HR Benefits Lead: hr.benefits@kryptosinfosys.com
+

@@ -1,0 +1,43 @@
+KRYPTOS - EMPLOYEE CELEBRATIONS, MILESTONES & ONBOARDING POLICY
+
+Document ID: HR-POL-013
+Version: 1.0
+Category: Employee Engagement, Culture & Milestones
+Effective Date: 2026-01-01
+Status: Active Official Policy
+
+1. PURPOSE & CULTURE VISION
+At Kryptos, we recognize and celebrate the important personal and professional milestones of our team members. This policy outlines our official programs for employee birthdays, service work anniversaries, wedding anniversaries, and new joiner induction.
+
+2. EMPLOYEE BIRTHDAYS
+- Automated Company Greetings: On each employee's birthday, the automated greetings scheduler broadcasts an official celebratory message to the employee and highlights the occasion on the internal company bulletin.
+- Digital Event Greetings: Colleagues and managers can send personalized digital greeting cards directly through the HRMS Portal under the Event Greetings section (`/api/EventGreeting/send`).
+- Birthday Leave / Special Privilege: Employees are encouraged to avail their birthday or spouse birthday leave if applicable under company benefits, or schedule casual leave in advance to celebrate with family.
+- Team Celebrations: Departments are allocated a monthly engagement budget for team cake cuttings and milestone celebrations on the last Friday of every month.
+
+3. WORK / SERVICE ANNIVERSARIES (JOINING ANNIVERSARIES)
+- Milestone Recognition: We honor employees on completing significant service tenures with the organization:
+  * 1 Year Milestone: Congratulatory email from Department Head, Certificate of Service Excellence.
+  * 3 Years Milestone: Commemorative plaque, customized company merchandise, and executive acknowledgment.
+  * 5 Years Milestone (Long Service Award): Special corporate gift, formal recognition in the company-wide town hall, and 3 additional privilege leaves credited as loyalty reward.
+  * 10+ Years (Decade of Dedication): Premium commemorative trophy, milestone bonus voucher, and executive dinner invitation.
+- Portal Milestone Feed: Work anniversaries occurring today and during the current week are displayed on the HRMS portal dashboard for peer congratulations.
+
+4. WEDDING ANNIVERSARIES
+- Company Greetings: Employees celebrating their wedding anniversary receive an official congratulatory card and best wishes from the HR leadership team.
+- Celebratory Flexibility: Employees may request a short permission or planned leave to commemorate their special day with prior manager notification.
+
+5. NEW JOINER ONBOARDING & INDUCTION (NEW JOINEES)
+- Pre-Boarding & First-Day Welcome:
+  * Welcome Kit: Every new joiner receives an official company welcome kit containing IT equipment, corporate swag, ID badge, and access credentials on Day 1.
+  * Formal HR Orientation: Comprehensive onboarding session covering company history, culture, core values, HRMS portal walkthrough, attendance punch guidelines, and statutory policies (POSH, Code of Conduct).
+  * Buddy System: Each new joiner is paired with an experienced peer (Onboarding Buddy) within their department for the first 30 days to facilitate smooth social and technical assimilation.
+- 30-60-90 Day Milestone Check-Ins:
+  * 30 Days: Initial check-in with HR to address environment setup, role clarity, and immediate queries.
+  * 60 Days: Review with Reporting Manager on goals, project integration, and initial feedback.
+  * 90 Days: Formal mid-probation review assessing progress towards performance confirmation objectives.
+
+6. EVENT GREETINGS & PEER APPRECIATION PROTOCOL
+- Employees can share digital appreciation, festival wishes, congratulations on promotions, or personal life events via the HRMS portal's Event Greetings feature.
+- All communications must adhere to our Workplace Code of Conduct, ensuring respectful, inclusive, and professional expressions of camaraderie.
+

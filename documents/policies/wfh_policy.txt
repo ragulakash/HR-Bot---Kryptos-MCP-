@@ -1,0 +1,41 @@
+WORK FROM HOME AND REMOTE WORK POLICY
+
+Document ID: HR-POL-004
+Version: 1.0
+Category: Workplace Flexibility
+Status: Official HR Policy
+
+1. PURPOSE
+This policy establishes guidelines for employees working remotely or from home, ensuring productivity, data confidentiality, and effective team collaboration while maintaining work-life balance.
+
+2. ELIGIBILITY
+- Full-time confirmed employees and trainees who have completed initial onboarding are eligible for Work From Home (WFH), subject to job role suitability and manager approval.
+- Roles requiring physical presence on company premises (such as hardware lab maintenance or physical infrastructure support) may have restricted remote work eligibility.
+
+3. WORK FROM HOME QUOTA
+- Employees are permitted up to 8 days of Work From Home (WFH) per calendar month (or up to 2 days per working week).
+- WFH days do not carry over to subsequent months and cannot be encashed.
+- Any extended remote work exceeding the monthly allocation requires prior written approval from the Department Head and the HR Department.
+
+4. APPLICATION AND APPROVAL PROCEDURE
+- Employees must submit their WFH request through the HR self-service portal at least 24 hours in advance.
+- In cases of sudden personal emergency or minor illness, requests should be submitted before 9:30 AM on the day of remote work.
+- Approval from the employee's direct reporting manager is mandatory prior to commencing remote work.
+
+5. WORKING HOURS AND AVAILABILITY
+- Remote employees must adhere to standard working hours (9:30 AM to 6:30 PM).
+- Employees must remain available and responsive on official communication channels, including Microsoft Teams, Slack, and corporate email.
+- Attendance check-in and check-out must be recorded through the HR portal on all remote work days.
+
+6. INFORMATION SECURITY AND COMPLIANCE
+- Employees working remotely must connect through the authorized corporate VPN when accessing internal networks, code repositories, or production systems.
+- Sensitive customer data or proprietary source code must never be copied to personal devices, unencrypted storage, or public cloud drives.
+- Use of secure and private Wi-Fi networks is mandatory; public or unsecured Wi-Fi hotspots are strictly prohibited for work-related activities.
+
+7. EQUIPMENT AND CONNECTIVITY
+- The company provides necessary IT assets (such as laptops and access tokens).
+- Employees are responsible for maintaining a reliable high-speed broadband internet connection and a quiet, ergonomic working environment.
+
+8. POLICY SUPPORT AND INQUIRIES
+For any questions regarding remote work arrangements or equipment support, employees should contact the HR Department or IT Helpdesk.
+
